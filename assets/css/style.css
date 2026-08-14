@@ -1,0 +1,244 @@
+/* ============================================================
+   Online Voting System - Custom Styles
+   ============================================================ */
+
+:root {
+    --primary: #2c3e50;
+    --secondary: #34495e;
+    --accent: #e74c3c;
+    --success: #27ae60;
+    --info: #3498db;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* Navbar */
+.navbar-brand {
+    letter-spacing: 0.5px;
+}
+
+/* Hero section */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    padding: 60px 0;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.hero-section h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+.card-header {
+    font-weight: 600;
+    border-radius: 10px 10px 0 0 !important;
+}
+
+.stat-card {
+    border-left: 4px solid var(--info);
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.stat-card h3 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* Candidate cards */
+.candidate-card {
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.candidate-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.candidate-card.selected {
+    border: 3px solid var(--success);
+}
+
+.candidate-photo {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 auto;
+    display: block;
+    border: 3px solid #dee2e6;
+}
+
+/* Election list */
+.election-card {
+    transition: all 0.2s ease;
+}
+
+.election-card:hover {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Tables */
+.table thead th {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(52, 73, 94, 0.05);
+}
+
+/* Forms */
+.form-control:focus {
+    border-color: var(--info);
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+}
+
+/* Sidebar */
+.list-group-item.active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.list-group-item-action:hover {
+    background-color: #e8f0fe;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+}
+
+/* Results */
+.progress {
+    height: 25px;
+    border-radius: 15px;
+    background-color: #e9ecef;
+}
+
+.progress-bar {
+    background-color: var(--primary);
+    border-radius: 15px;
+    font-weight: 600;
+    line-height: 25px;
+}
+
+.winner-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--success);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Auth pages */
+.auth-card {
+    max-width: 450px;
+    margin: 40px auto;
+}
+
+.auth-card .card-header {
+    background-color: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--primary) !important;
+    margin-top: 40px;
+}
+
+/* Vote confirmation */
+.vote-confirm {
+    background-color: #f8f9fa;
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+}
+
+.checkmark {
+    color: var(--success);
+    font-size: 4rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 40px 20px;
+    }
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+    .candidate-photo {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+/* Modal */
+.modal-header {
+    background-color: var(--primary);
+    color: white;
+}
+
+/* Icons in stats */
+.stat-icon {
+    font-size: 2.5rem;
+    opacity: 0.8;
+}
+
+/* Progress bars for vote percentages */
+.vote-progress {
+    margin-bottom: 1rem;
+}
+
+/* Pagination */
+.pagination .page-link {
+    color: var(--primary);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}

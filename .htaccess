@@ -1,0 +1,38 @@
+# Protect sensitive directories from direct access
+<FilesMatch "\.(sql|log|ini)$">
+    Require all denied
+</FilesMatch>
+
+# Prevent directory listing
+Options -Indexes
+
+# Block access to hidden files
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Protect config directory
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|database)/ - [F,L]
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Upload directory - prevent PHP execution
+<IfModule mod_rewrite.c>
+    RewriteRule ^uploads/(.*)\.(php|phtml|php3|php4|php5|php7|phps|cgi|pl|py|sh)$ - [F,L]
+</IfModule>
+
+# Protect uploads directory
+<Directory "uploads">
+    <FilesMatch "\.(php|phtml|php3|php4|php5|php7|phps|cgi|pl|py|sh)$">
+        Require all denied
+    </FilesMatch>
+</Directory>
